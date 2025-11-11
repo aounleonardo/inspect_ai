@@ -72,6 +72,7 @@ from .run import eval_run
 from .task import Epochs, PreviousTask
 from .task.resolved import ResolvedTask, resolved_model_names
 from .task.tasks import Tasks
+import pdb
 
 log = logging.getLogger(__name__)
 
@@ -689,10 +690,12 @@ async def _eval_async_inner(
                         **kwargs,
                     )
                 )
+                pdb.set_trace()
                 # exit the loop if there was a cancellation
                 if any([result.status == "cancelled" for result in results]):
                     break
 
+            pdb.set_trace()
             # return list of eval logs
             logs = EvalLogs(results)
 
@@ -717,6 +720,7 @@ async def _eval_async_inner(
             )
             logs = EvalLogs(results)
 
+        pdb.set_trace()
         # cleanup sample buffers if required
         cleanup_sample_buffers(log_dir)
 
@@ -731,6 +735,7 @@ async def _eval_async_inner(
         _eval_async_running = False
         raise e
 
+    pdb.set_trace()
     # return logs
     return logs
 

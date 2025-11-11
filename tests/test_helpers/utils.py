@@ -362,6 +362,15 @@ def failing_task_deterministic(should_fail: Sequence[bool]) -> Task:
 
 
 @solver
+def sleep_for_and_cancel_solver(seconds: int):
+    async def solve(state: TaskState, generate: Generate):
+        await anyio.sleep(seconds)
+        raise KeyboardInterrupt
+
+    return solve
+
+
+@solver
 def sleep_for_solver(seconds: int):
     async def solve(state: TaskState, generate: Generate):
         await anyio.sleep(seconds)
